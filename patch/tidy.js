@@ -72,7 +72,7 @@
       flush(); return { text: out.join(", "), before: raw.length, after: out.length, reordered: false };
     }
     const m = catMap(), items = dedupe(raw).map((x) => ({ ...x, c: catOf(x.k, m) }));
-    items.sort((a, b) => a.c - b.c || a.i - b.i);
+    items.sort((a, b) => (b.t[0] === "@") - (a.t[0] === "@") || a.c - b.c || a.i - b.i);   // LoRA 트리거(@Esah 등)는 맨 앞
     const weighted = items.filter((x) => weightOf(x.t) > 1.001);
     let unweighted = 0;
     if (weighted.length > MAX_WEIGHTED) for (const x of weighted) if (x.c > CAT.look) { x.t = bare(x.t); unweighted++; }

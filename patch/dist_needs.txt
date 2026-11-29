@@ -119,17 +119,19 @@
     가운데 휠 클릭으로 여는 원본은 ComfyUI output\artist_samples 에 있어야 보임 (없어도 사용에는 지장 없음)
 
 
-[6] 업데이트
+[5-2] 그림체 'Esah · Anima' (고를 때만 필요, 없으면 기존 그림체로 생성)
 --------------------------------------------------------------
-  - Little Light.exe를 켤 때마다 GitHub의 최신 버전을 확인함
-    새 버전이 있으면 "업데이트할까요?" → 예: 새 exe · 안내문 · 워크플로로 바꾸고 새 버전으로 실행
-    (프리셋 · 기록 · 설정 · 내 캐릭터는 그대로. 인터넷이 안 되면 그냥 지금 버전으로 실행)
-  - 앱이 다른 곳에서 켜져 있으면 바꿀 수 없음 → 끄고 Little Light.exe를 다시 켤 것
-  - 앱 화면에도 새 버전 안내가 뜸 (다운로드 · 바뀐 점), 설정 탭 '업데이트 확인'으로 직접 확인 가능
-  - 받는 곳: https://github.com/Eun-little-light/LittleLight/releases/latest
-  - update.ps1 · update.txt 는 업데이트용 파일이라 지우지 말 것
-  - v1.0.20~v1.0.22(Rev.1 첫 판)를 쓰고 있었다면 자동 업데이트가 안 됨 → 받는 곳에서 zip을 받아 이 폴더에 한 번 덮어쓰기
-    (데이터 폴더는 그대로 두면 됨 · 예전 LittleLight_v*.exe 는 새 Little Light.exe가 알아서 지움)
+  ComfyUI models 폴더에 직접 받아 넣기:
+  - diffusion_models\anima_turboV11.safetensors   (Anima turbo v1.1)
+  - text_encoders\qwen_3_06b_base.safetensors      (Qwen3 0.6B 텍스트 인코더)
+  - vae\qwen_image_vae.safetensors                 (Qwen 이미지 VAE)
+  - loras\Esah_v01.safetensors                     (Esah 그림체 LoRA, Anima용)
+
+[6] 업데이트 (Lightning판)
+--------------------------------------------------------------
+  - 이 판은 자동 업데이트를 하지 않음 (원래 Little Light 릴리스로 바뀌지 않게)
+  - 새 Lightning판: https://github.com/Eun-little-light/LittleLight/releases 에서 'Lightning'이 붙은 릴리스
+  - 원래 Little Light는 위 주소의 최신(Latest) 릴리스
 
 [7] 만든 사람
 --------------------------------------------------------------

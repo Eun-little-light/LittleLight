@@ -1,6 +1,6 @@
 // Little Light 한국어 사전 — 일반 일러스트 태그 중 기존 사전(kodict1~10)에 없던 것 (화면 표시만 한국어, 실제 적용은 영문)
 Object.assign(window.BC_KO = window.BC_KO || {}, {
-"5others":"5명","above clouds":"구름 위","after rain":"비 갠 뒤","anime coloring":"애니 채색","anime screenshot":"애니 스크린샷","attack":"공격","breakfast":"아침 식사",
+"5others":"5명","aquarium":"수족관","bookstore":"서점","food stand":"노점","holding ice cream":"아이스크림을 듦","summer festival":"여름 축제","above clouds":"구름 위","after rain":"비 갠 뒤","anime coloring":"애니 채색","anime screenshot":"애니 스크린샷","attack":"공격","breakfast":"아침 식사",
 "candlelight":"촛불빛","canvas (object)":"캔버스","casting spell":"주문 시전","cheek-to-cheek":"볼 맞대기","chef":"셰프","chef hat":"셰프 모자","city lights":"도시 불빛",
 "concert":"콘서트","confident":"자신감","cumulonimbus cloud":"뭉게구름","cyberpunk":"사이버펑크","dawn":"새벽","drawing bow":"활시위 당기기","dust":"먼지",
 "dynamic pose":"역동적인 포즈","easel":"이젤","fighting":"싸움","fireflies":"반딧불","gown":"드레스(가운)","group picture":"단체 사진","hanbok":"한복",

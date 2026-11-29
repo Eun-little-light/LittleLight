@@ -1,4 +1,4 @@
-﻿# Little Light — 프로젝트 안내
+# Little Light — 프로젝트 안내
 
 BooruComfy에서 갈라져 나온 **일반 일러스트(SFW) 생성 도구**입니다. BooruComfy와는 별개 프로젝트로 관리합니다.
 사용자에게는 항상 **한국어**로 답합니다.
@@ -16,9 +16,11 @@ BooruComfy에서 갈라져 나온 **일반 일러스트(SFW) 생성 도구**입�
   - `patch/base_v1.6.1.exe`: 원본 (건드리지 않음)
   - `patch/build2.ps1`: exe 끝에 새 PE 섹션(.bcui)을 붙여 내장 app.js를 바꿔 끼움
   - `patch/make.ps1 -Ver X.Y.Z`: 버전 표시(version.js) 생성 → 빌드 → 데이터 폴더 이름 `BooruComfy_data`→`LittleLightData` 바이트 교체 → 캐릭터 폴더 연결(정션)
-- 모듈 순서는 make.ps1 안의 목록 그대로: version, (charnames_local), charnames, tidy, picker, presetgrid, hat, bust, faceless, queue, fast, charfolder, pastel, artists_pixiv, artists_thumbs, artists, bluenight, embed, comfysetup, taggroups, customtags, characters, series, regen, editor, kodict1~10, kodict_ll, ko, weight, ios, fit
+- 모듈 순서는 make.ps1 안의 목록 그대로: version, (charnames_local), charnames, tidy, picker, presetgrid, hat, bust, faceless, queue, fast, style, charfolder, pastel, artists_pixiv, artists_thumbs, artists, bluenight, embed, comfysetup, taggroups, customtags, characters, series, story, regen, editor, kodict1~10, kodict_ll, ko, weight, ios, fit
   - `fit.js`: 작은 창 대응 CSS (버튼 글자 세로 꺾임·가로 넘침 방지, 태그 선택기 좁은 창 높이) — ios 테마 뒤 맨 마지막. 화면을 고치면 브라우저 창 760·560·1000x520 폭에서 모든 탭을 확인
   - `picker.js`: 태그 선택기 (장면 1인/2인/5인, 감정, 복장, 조명, 화풍, 이펙트, 배경 등 — 일반 일러스트용 데이터)
+  - `style.js`: 그림체 칩 (생성 버튼 위 대기열 줄 '그림체', localStorage `ll_style`) — 'Esah · Anima'면 /api/generate의 워크플로를 `Claude_Anima_Esah`(Anima turbo v1.1 · Qwen3 인코더 · Qwen 이미지 VAE · Esah_v01 LoRA · 12 steps · CFG 1.5)로 바꾸고 긍정 앞에 `@Esah, pastel colors, soft colors, soft lighting` (모델·LoRA가 ComfyUI에 없으면 원래 워크플로). fast.js는 `Claude_Anima*`에 빠른 사본을 만들지 않고, tidy.js는 `@` 트리거를 맨 앞에 둠. Ghost 대사판 style.js의 Anima 부분만 가져옴
+  - `story.js`: '이야기' 탭 — 캐릭터를 고르면 만남 1 + 중간 7(10개 중 무작위, 시간 순) + 끝 2 = 10장면을 차례로 생성하고 장면마다 서술·대사 (SFW, Ghost 대사와 별개로 새로 씀). 말투: 마녀·은발 반말, 흑발 오드아이 메이드 정중체, 나머지 해요체. 한 이야기 안에서 같은 문장 반복 없음. '미리보기 (그림 없이)'는 생성 안 함. 대사를 늘릴 때는 SCENES에 장면/문장 추가
   - `series.js`: "연작" 탭 (화풍 칸 #serStyle = STYLE_G 그룹을 썸네일 타일로, 선택은 fxSel에 같이 저장) (테마별 여러 장 자동 생성, 여러 장면 한 번에, 진행도, 이어서 생성)
   - `characters.js`: 마녀 캐릭터·흑발 셔츠 캐릭터·은발 베레모 캐릭터·흰 긴 머리 메이드·흑발 오드아이 메이드·흑발 청안 메이드 — 솔로/솔로 제외/여럿 한 번에 생성용
   - `pastel.js`: 파스텔 홀로그램·Plain 워크플로 자동 등록, 고른 항목에 따라 워크플로 선호(`window.LL_PASTEL.prefer`), 생성 요청 보정 (charfolder보다 뒤에 있어야 원래 워크플로 이름을 봄)

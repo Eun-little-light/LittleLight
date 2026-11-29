@@ -25,9 +25,9 @@ $js = @"
 })();
 "@
 [IO.File]::WriteAllText("$P\version.js", $js, $u)
-$add = @("version") + $(if (-not $Dist -and (Test-Path "$P\charnames_local.js")) { @("charnames_local") } else { @() }) + @("charnames", "tidy", "picker", "presetgrid", "hat", "bust", "faceless", "queue", "fast", "charfolder", "pastel", "artists_pixiv", "artists_thumbs", "artists", "bluenight", "embed", "comfysetup", "updater", "taggroups", "customtags", "characters", "series", "regen", "editor",
+$add = @("version") + $(if (-not $Dist -and (Test-Path "$P\charnames_local.js")) { @("charnames_local") } else { @() }) + @("charnames", "tidy", "picker", "presetgrid", "hat", "bust", "faceless", "queue", "fast", "style", "charfolder", "pastel", "artists_pixiv", "artists_thumbs", "artists", "bluenight", "embed", "comfysetup", "updater", "taggroups", "customtags", "characters", "series", "story", "regen", "editor",
   "kodict1", "kodict2", "kodict3", "kodict4", "kodict5", "kodict6", "kodict7", "kodict8", "kodict9", "kodict10", "kodict_ll", "ko", "weight", "ios", "fit") | % { "$P\$_.js" }
-$DistDir = [IO.Path]::Combine([Environment]::GetFolderPath("Desktop"), "[LittleLight][배포용.Rev.1]")
+$DistDir = [IO.Path]::Combine([Environment]::GetFolderPath("Desktop"), "[LittleLight-Lightning][배포용]")   # Lightning판 배포 폴더 (원래 Little Light 배포 폴더와 따로)
 if ($Dist) { [IO.Directory]::CreateDirectory($DistDir) | Out-Null; foreach ($f in [IO.Directory]::GetFiles($DistDir, "*.exe")) { [IO.File]::Delete($f) } }
 $dst = if ($Dist) { [IO.Path]::Combine($DistDir, "LittleLight_v$Ver.exe") } else { "$App\LittleLight_v$Ver.exe" }
 & "$P\build2.ps1" -Src "$P\base_v1.6.1.exe" -Dst $dst -Add $add
@@ -46,7 +46,7 @@ $new = [Text.Encoding]::ASCII.GetBytes("LittleLightData")
 $shellOut = [IO.Path]::Combine((Split-Path $dst -Parent), "Little Light.exe")
 try { & "$P\shell\build_shell.ps1" -Name "Little Light" -Id LittleLight -Pattern '^LittleLight_v([\d.]+)\.exe$' -Hint "LittleLight_v*.exe" -Port 7866 -Icon sun -Out $shellOut -Ver $Ver -DataName LittleLightData -Engine $dst -Clean:$Dist; $shellOk = $true }   # 엔진은 창 exe 안에 (내 빌드도)
 catch { $shellOk = $false; Write-Warning "전용 창을 만들지 못했습니다 (실행 중이면 닫고 다시): $_" }
-if ($Dist) { & "$P\dist.ps1" -App $App -Name LittleLight -Exe $dst -Vbs "Little Light 실행 (ComfyUI 같이).vbs" -Data LittleLightData; [IO.File]::Delete($dst); "엔진은 Little Light.exe 안에 들어감 → 배포 폴더에서 $([IO.Path]::GetFileName($dst)) 지움"; return }
+if ($Dist) { & "$P\dist.ps1" -App $App -Name LittleLight -Exe $dst -Vbs "Little Light 실행 (ComfyUI 같이).vbs" -Data LittleLightData; foreach ($uf in @("update.ps1", "update.txt")) { $up = [IO.Path]::Combine($DistDir, $uf); if ([IO.File]::Exists($up)) { [IO.File]::Delete($up) } }; "Lightning판: 자동 업데이트 파일 뺌 (원래 Little Light 릴리스로 바뀌지 않게)"; [IO.File]::Delete($dst); "엔진은 Little Light.exe 안에 들어감 → 배포 폴더에서 $([IO.Path]::GetFileName($dst)) 지움"; return }
 # 캐릭터별 폴더 연결: LittleLightData\images\<이름> → ComfyUI output\LittleLight\<이름>
 $out = "$env:LOCALAPPDATA\Comfy-Desktop\ComfyUI-Shared\output"
 if (Test-Path $out) {
